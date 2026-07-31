@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🍧🍉2026 여름방학 생활개선 특별과정 - 가정통신문⛱️</title>
+<style>
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    padding: 20px;
+    background: #e8e8e8;
+    font-family: "Malgun Gothic", "맑은 고딕", "Batang", "바탕", serif;
+    color: #000;
+    line-height: 1.6;
+  }
+
+  .notice-page {
+    max-width: 794px; /* A4 폭 대략치 */
+    margin: 0 auto;
+    background: #fff;
+    border: 2px solid #000;
+    padding: 24px 32px;
+  }
+
+  /* 1. 헤더 */
+  .notice-header {
+    text-align: center;
+    border-bottom: 2px solid #000;
+    padding-bottom: 16px;
+    margin-bottom: 20px;
+  }
+
+  .notice-header__eyebrow {
+    margin: 0 0 4px;
+    font-size: 12px;
+    text-align: right;
+  }
+
+  .notice-header__title {
+    margin: 8px 0 4px;
+    font-size: 26px;
+  }
+
+  .notice-header__subtitle {
+    margin: 0 0 16px;
+    font-size: 15px;
+  }
+
+  .student-info {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+    gap: 0;
+    border: 1px solid #000;
+    margin: 0;
+  }
+
+  .student-info__item {
+    border-right: 1px solid #000;
+    padding: 6px 4px;
+  }
+
+  .student-info__item:last-child {
+    border-right: none;
+  }
+
+  .student-info dt {
+    font-size: 12px;
+    color: #333;
+    margin-bottom: 2px;
+  }
+
+  .student-info dd {
+    margin: 0;
+    font-size: 14px;
+    font-weight: bold;
+  }
+
+  /* 공통 섹션 */
+  .notice-section {
+    margin-bottom: 22px;
+  }
+
+  .notice-section__heading {
+    font-size: 16px;
+    background: #f0f0f0;
+    border-left: 4px solid #000;
+    padding: 4px 8px;
+    margin: 0 0 10px;
+  }
+
+  /* 2. 보호자 말씀 */
+  .greeting {
+    border: 1px solid #000;
+    padding: 12px 14px;
+  }
+
+  .greeting__paragraph {
+    margin: 0 0 10px;
+    text-indent: 1em;
+    font-size: 14px;
+  }
+
+  .greeting__paragraph:last-child {
+    margin-bottom: 0;
+  }
+
+  /* 3, 4. 체크리스트 */
+  .promise-checklist__list,
+  .activity-checklist__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px 16px;
+    border: 1px solid #000;
+    padding: 12px 14px;
+  }
+
+  .promise-checklist__item,
+  .activity-checklist__item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+  }
+
+  .promise-checklist__item input[type="checkbox"],
+  .activity-checklist__item input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+  }
+
+  .check-toggle {
+    width: 28px;
+    height: 28px;
+    min-width: 28px;
+    border-radius: 50%;
+    border: 1px solid #000;
+    background: #fff;
+    font-size: 14px;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  .check-toggle:hover {
+    background: #f0f0f0;
+  }
+
+  .check-toggle[aria-pressed="true"] {
+    background: #fff6d8;
+    border-color: #000;
+  }
+
+  /* 5. 생활기록부 표 */
+  .life-log-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+
+  .life-log-table__caption {
+    text-align: left;
+    font-size: 12px;
+    color: #333;
+    margin-bottom: 6px;
+  }
+
+  .life-log-table th,
+  .life-log-table td {
+    border: 1px solid #000;
+    padding: 6px;
+    text-align: center;
+  }
+
+  .life-log-table th {
+    background: #f0f0f0;
+  }
+
+  .life-log-table td {
+    height: 22px;
+  }
+
+  /* 6. 방학 목표 카드 */
+  .goal-card-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+
+  .goal-card {
+    border: 1px solid #000;
+    padding: 10px 6px;
+    text-align: center;
+  }
+
+  .goal-card__number {
+    margin: 0 0 4px;
+    font-weight: bold;
+    font-size: 13px;
+    color: #333;
+  }
+
+  .goal-card__text {
+    margin: 0;
+    font-size: 13px;
+  }
+
+  /* 7. 담임선생님 의견 */
+  .teacher-comment {
+    border: 1px solid #000;
+    margin: 0;
+    padding: 12px 14px;
+    background: #fafafa;
+  }
+
+  .teacher-comment__text {
+    margin: 0 0 8px;
+    font-size: 14px;
+  }
+
+  .teacher-comment__footer {
+    text-align: right;
+    font-size: 13px;
+  }
+
+  .teacher-comment__signee {
+    font-style: normal;
+  }
+
+  /* 8. 서명란 */
+  .signature-section {
+    border-top: 2px solid #000;
+    padding-top: 16px;
+    text-align: center;
+  }
+
+  .signature-section__statement {
+    font-size: 14px;
+    margin: 0 0 16px;
+  }
+
+  .signature-section__signers {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-bottom: 14px;
+  }
+
+  .signature-line {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+  }
+
+  .signature-line__blank {
+    display: inline-block;
+    width: 120px;
+    border-bottom: 1px solid #000;
+    height: 18px;
+  }
+
+  .signature-section__date {
+    font-size: 13px;
+    margin: 0;
+  }
+
+  .signature-line__blank.is-signed {
+    font-weight: bold;
+    font-family: "Nanum Pen Script", cursive, "Malgun Gothic", sans-serif;
+    font-size: 18px;
+  }
+</style>
+</head>
+<body>
+
+<div class="notice-page">
+
+  <!-- ============================================
+       1. 메인 제목 영역
+  ============================================= -->
+  <header class="notice-header">
+    <p class="notice-header__eyebrow">가정통신문 제2026-08호</p>
+    <h1 class="notice-header__title">🌴 신나는 여름방학 🌴</h1>
+    <p class="notice-header__subtitle">2026 여름방학 생활개선 특별과정</p>
+
+    <dl class="student-info">
+      <div class="student-info__item">
+        <dt>학생명</dt>
+        <dd data-field="student-name">김주성</dd>
+      </div>
+      <div class="student-info__item">
+        <dt>보호자명</dt>
+        <dd data-field="guardian-name">정은진</dd>
+      </div>
+      <div class="student-info__item">
+        <dt>방학 기간</dt>
+        <dd data-field="break-period">2026. 08. 01. ~ 미술수업 끝날때까지</dd>
+      </div>
+    </dl>
+  </header>
+
+  <!-- ============================================
+       2. 보호자 말씀
+  ============================================= -->
+  <section class="notice-section" aria-labelledby="section-greeting-heading">
+    <h2 id="section-greeting-heading" class="notice-section__heading">1. 보호자 말씀</h2>
+    <div class="greeting">
+      <p class="greeting__paragraph">
+        무더운 여름, 어느덧 방학을 맞이하게 되었습니다. 이번 방학 동안에는 무엇보다 규칙적인 생활습관을 형성하는 것을
+        가장 큰 목표로 삼고자 합니다. 늦은 기상과 불규칙한 수면 패턴에서 벗어나, 몸과 마음이 건강한 하루하루를
+        보낼 수 있도록 함께 노력해주시기 바랍니다.
+      </p>
+      <p class="greeting__paragraph">
+        또한 즐거운 방학이 될 수 있도록 다양한 활동에도 적극적으로 참여해주시기 바랍니다. 특히 최근 관심을 보이고
+        있는 미술 활동을 꾸준히 이어가며 자기계발의 시간으로 삼아주시기를 바랍니다. 산책이나 외출을 통해 몸을
+        움직이는 시간도 잊지 않도록 안내 부탁드립니다.
+      </p>
+      <p class="greeting__paragraph">
+        끝으로, 건강 관리에 유의하시고 가족 및 지인들과의 연락도 잊지 않으시길 바라며, 알찬 여름방학을 보내시길
+        응원하겠습니다.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============================================
+       3. 우리 함께 약속해요 (체크리스트)
+  ============================================= -->
+  <section class="notice-section" aria-labelledby="section-promise-heading">
+    <h2 id="section-promise-heading" class="notice-section__heading">2. 우리 함께 약속해요</h2>
+    <form class="promise-checklist" aria-describedby="section-promise-heading">
+      <ul class="promise-checklist__list">
+        <li class="promise-checklist__item">
+          <input type="checkbox" id="promise-01" name="promise" value="wake-up-10">
+          <label for="promise-01">오후 11시 이내에 잠들기</label>
+        </li>
+        <li class="promise-checklist__item">
+          <input type="checkbox" id="promise-02" name="promise" value="art-academy">
+          <label for="promise-02">미술학원 재밌게 다니기</label>
+        </li>
+        <li class="promise-checklist__item">
+          <input type="checkbox" id="promise-03" name="promise" value="go-outside">
+          <label for="promise-03">하루 한 번 이상 외출하기</label>
+        </li>
+        <li class="promise-checklist__item">
+          <input type="checkbox" id="promise-04" name="promise" value="walk">
+          <label for="promise-04">산책하기</label>
+        </li>
+        <li class="promise-checklist__item">
+          <input type="checkbox" id="promise-05" name="promise" value="job-prep">
+          <label for="promise-05">취업준비 관련 활동 하기</label>
+        </li>
+        <li class="promise-checklist__item">
+          <input type="checkbox" id="promise-06" name="promise" value="check-messages">
+          <label for="promise-06">틈새 운동하기</label>
+        </li>
+        <li class="promise-checklist__item">
+          <input type="checkbox" id="promise-07" name="promise" value="sleep-enough">
+          <label for="promise-07">충분히 자기</label>
+        </li>
+        <li class="promise-checklist__item">
+          <input type="checkbox" id="promise-08" name="promise" value="stay-healthy">
+          <label for="promise-08">건강 챙기기</label>
+        </li>
+      </ul>
+    </form>
+  </section>
+
+  <!-- ============================================
+       4. 하고 싶은 활동
+  ============================================= -->
+  <section class="notice-section" aria-labelledby="section-activities-heading">
+    <h2 id="section-activities-heading" class="notice-section__heading">3. 하고 싶은 활동을 골라서 해보세요.</h2>
+    <form class="activity-checklist" aria-describedby="section-activities-heading">
+      <ul class="activity-checklist__list">
+        <li class="activity-checklist__item">
+          <input type="checkbox" id="activity-01" name="activity" value="drawing">
+          <label for="activity-01">드로잉하기</label>
+        </li>
+        <li class="activity-checklist__item">
+          <input type="checkbox" id="activity-02" name="activity" value="cafe">
+          <label for="activity-02">독서하기</label>
+        </li>
+        <li class="activity-checklist__item">
+          <input type="checkbox" id="activity-03" name="activity" value="walk">
+          <label for="activity-03">산책하기</label>
+        </li>
+        <li class="activity-checklist__item">
+          <input type="checkbox" id="activity-04" name="activity" value="movie">
+          <label for="activity-04">영화 보기</label>
+        </li>
+        <li class="activity-checklist__item">
+          <input type="checkbox" id="activity-05" name="activity" value="game">
+          <label for="activity-05">게임하기</label>
+        </li>
+        <li class="activity-checklist__item">
+          <input type="checkbox" id="activity-06" name="activity" value="exhibition">
+          <label for="activity-06">전시회 가기</label>
+        </li>
+      </ul>
+    </form>
+  </section>
+  <!-- ============================================
+       5. 이번 방학 목표 (카드)
+  ============================================= -->
+  <section class="notice-section" aria-labelledby="section-goals-heading">
+    <h2 id="section-goals-heading" class="notice-section__heading">5. 이번 방학 목표</h2>
+    <ul class="goal-card-list">
+      <li class="goal-card">
+        <p class="goal-card__number">01</p>
+        <p class="goal-card__text">미술학원 즐겁게 다니기</p>
+      </li>
+      <li class="goal-card">
+        <p class="goal-card__number">02</p>
+        <p class="goal-card__text">생활패턴 안정화</p>
+      </li>
+      <li class="goal-card">
+        <p class="goal-card__number">03</p>
+        <p class="goal-card__text">건강 챙기기</p>
+      </li>
+      <li class="goal-card">
+        <p class="goal-card__number">04</p>
+        <p class="goal-card__text">취업준비 루틴 만들기</p>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ============================================
+       7. 담임선생님 의견
+  ============================================= -->
+  <section class="notice-section" aria-labelledby="section-comment-heading">
+    <h2 id="section-comment-heading" class="notice-section__heading">6. 담임선생님 의견</h2>
+    <blockquote class="teacher-comment" cite="">
+      <p class="teacher-comment__text">
+        학생은 잠재력이 우수하나 생활리듬 개선의 여지가 있습니다. 최근 미술 활동에 흥미를 보이고 있으며,
+        규칙적인 생활을 유지할 경우 더욱 좋은 성과가 기대됩니다.
+      </p>
+      <footer class="teacher-comment__footer">
+        <cite class="teacher-comment__signee">담당교사 드림</cite>
+      </footer>
+    </blockquote>
+  </section>
+
+  <!-- ============================================
+       8. 서명란
+  ============================================= -->
+  <footer class="notice-section signature-section" aria-labelledby="section-signature-heading">
+    <h2 id="section-signature-heading" class="notice-section__heading">7. 서명란</h2>
+    <p class="signature-section__statement">방학 중 성실히 생활할 것을 약속합니다.</p>
+
+    <div class="signature-section__signers">
+      <div class="signature-line">
+        <span class="signature-line__label">학생 서명</span>
+        <span class="signature-line__blank" data-field="student-signature"></span>
+        <button type="button" class="check-toggle" data-sign-target="student-signature" aria-pressed="false">😣</button>
+      </div>
+      <div class="signature-line">
+        <span class="signature-line__label">보호자 서명</span>
+        <span class="signature-line__blank is-signed" data-field="guardian-signature">정은진</span>
+        <button type="button" class="check-toggle" data-sign-target="guardian-signature" aria-pressed="true">😊</button>
+      </div>
+    </div>
+
+    <p class="signature-section__date" data-field="signed-date">2026년 08월 01일</p>
+  </footer>
+
+</div>
+
+<script>
+(function () {
+  var STORAGE_KEY = 'summerVacationNotice';
+
+  function loadData() {
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      return raw ? JSON.parse(raw) : { checks: {}, signatures: {} };
+    } catch (e) {
+      return { checks: {}, signatures: {} };
+    }
+  }
+
+  function saveData(data) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    } catch (e) {
+      console.warn('저장 실패:', e);
+    }
+  }
+
+  var data = loadData();
+
+  /* ---------- 체크박스: 상태 복원 + 변경 시 저장 ---------- */
+  var checkboxes = document.querySelectorAll('.promise-checklist input[type="checkbox"], .activity-checklist input[type="checkbox"]');
+
+  checkboxes.forEach(function (box) {
+    if (data.checks[box.id]) {
+      box.checked = true;
+    }
+    box.addEventListener('change', function () {
+      data.checks[box.id] = box.checked;
+      saveData(data);
+    });
+  });
+
+  /* ---------- 서명 버튼: 이름 입력 후 저장 + 복원, 다시 누르면 서명 취소 ---------- */
+  var signButtons = document.querySelectorAll('.check-toggle[data-sign-target]');
+
+  function applySignature(target, name) {
+    var blank = document.querySelector('.signature-line__blank[data-field="' + target + '"]');
+    var button = document.querySelector('.check-toggle[data-sign-target="' + target + '"]');
+    if (!blank || !button) return;
+
+    blank.textContent = name;
+    blank.classList.add('is-signed');
+    button.textContent = '😊';
+    button.setAttribute('aria-pressed', 'true');
+  }
+
+  function clearSignature(target) {
+    var blank = document.querySelector('.signature-line__blank[data-field="' + target + '"]');
+    var button = document.querySelector('.check-toggle[data-sign-target="' + target + '"]');
+    if (!blank || !button) return;
+
+    blank.textContent = '';
+    blank.classList.remove('is-signed');
+    button.textContent = '😣';
+    button.setAttribute('aria-pressed', 'false');
+  }
+
+  signButtons.forEach(function (button) {
+    var target = button.dataset.signTarget;
+
+    // 저장된 서명이 있으면 복원
+    if (data.signatures[target]) {
+      applySignature(target, data.signatures[target]);
+    }
+
+    button.addEventListener('click', function () {
+      var alreadySigned = button.getAttribute('aria-pressed') === 'true';
+
+      if (alreadySigned) {
+        delete data.signatures[target];
+        saveData(data);
+        clearSignature(target);
+        return;
+      }
+
+      var name = prompt('서명(이름)을 입력해주세요.');
+      if (!name || !name.trim()) return;
+
+      name = name.trim();
+      data.signatures[target] = name;
+      saveData(data);
+      applySignature(target, name);
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
